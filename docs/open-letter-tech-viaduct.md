@@ -27,7 +27,7 @@ We've read your manifesto. We share your diagnosis. We've been building the cure
 While you've been preparing policy, we've been shipping code:
 
 🔗 **DOL** — A programming language where specification *is* implementation  
-*DOL 0.8.2: 2,512 tests passing. Compiles to WebAssembly. Open source.*
+*DOL 0.8.3: 2,512 tests passing. Compiles to WebAssembly. Open source.*
 
 🔗 **ENR** — Economic primitives for regenerative systems  
 *Entropy taxation. Revival pools. Resource gradients.*

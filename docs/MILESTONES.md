@@ -7,7 +7,7 @@
 | Metric | Value |
 |--------|-------|
 | **Phases Complete** | 6/7 |
-| **DOL Tests** | 2,512 (`dol` 0.8.2) |
+| **DOL Tests** | 2,512 (`dol` 0.8.3) |
 | **DOL Specifications** | 3,089 lines |
 | **Status** | Phase 4b ENR Active 🔄 |
 
@@ -68,7 +68,7 @@ Autonomous agent system with manifest-driven capabilities.
 ---
 
 ### ✅ Phase 3: DOL → WASM Pipeline
-**Status:** Shipped (beta) in `dol` 0.8.2
+**Status:** Shipped (beta) in `dol` 0.8.3
 
 DOL source compiles directly from the AST to WASM (`wasm-encoder`). There is no MLIR stage:
 the MLIR code in the dol repo is experimental and not built in CI.
@@ -76,7 +76,7 @@ the MLIR code in the dol repo is experimental and not built in CI.
 **Deliverables:**
 - Direct AST → WASM backend in `dol`
 - VUDO host ABI: 15 `vudo.host_*` imports, matching the VUDO VM linker
-- `vudo build` / `vudo run` use crates.io `dol = "0.8.2"`; CI runs a DOL-compiled Spirit end to end
+- `vudo build` / `vudo run` use crates.io `dol = "0.8.3"`; CI runs a DOL-compiled Spirit end to end
 
 **Not yet:** type enforcement; lambdas, tuples, `string`/`u64` fields in gene layouts.
 
@@ -137,7 +137,7 @@ Revival Distribution:
 
 | Repository | Purpose | Tests | Status |
 |------------|---------|-------|--------|
-| [dol](https://github.com/univrs/dol) | DOL Compiler (v0.8.2) | 2,512 (`cli,serde,wasm`, including doctests) | ✅ Stable |
+| [dol](https://github.com/univrs/dol) | DOL Compiler (v0.8.3) | 2,512 (`cli,serde,wasm`, including doctests) | ✅ Stable |
 | [univrs-vudo](https://github.com/univrs/vudo) | VUDO VM | 402 | ✅ Stable |
 | [univrs-enr](https://github.com/univrs/enr) | ENR Economics | — | 🔄 Active |
 | [univrs-network](https://github.com/univrs/network) | P2P Layer | — | ⏳ Pending |
