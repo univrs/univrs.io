@@ -83,36 +83,36 @@
 /* Light theme — warm paper with deep gold accents (light counterpart
    of the canonical gold/black system, mirroring ardeshir.io) */
 [data-theme="light"] {
-    --void: #faf8f0;
-    --deep-earth: #ffffff;
-    --forest-floor: #f4efe2;
-    --moss: #f4efe2;
-    --bark: #ece5d3;
+    --void: #fdfdfd;
+    --deep-earth: #fdfdfd;
+    --forest-floor: #f7f7f7;
+    --moss: #f7f7f7;
+    --bark: #e6e6e6;
 
-    --glow-cyan: #7a6a32;
-    --glow-cyan-dim: rgba(122, 106, 50, 0.15);
-    --glow-gold: #b9a06c;
-    --glow-gold-dim: rgba(185, 160, 108, 0.2);
-    --spore-purple: #7a6a32;
-    --mycelium-white: #221d12;
-    --soft-gray: #6b6353;
+    --glow-cyan: #5f4100;
+    --glow-cyan-dim: rgba(95, 65, 0, 0.12);
+    --glow-gold: #4d3202;
+    --glow-gold-dim: rgba(213, 182, 118, 0.25);
+    --spore-purple: #503f22;
+    --mycelium-white: #06070a;
+    --soft-gray: #2c2e31;
 
-    --border-subtle: rgba(122, 106, 50, 0.3);
-    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --border-subtle: #dedede;
+    --shadow-card: 0 2px 2px #0000000a, 0 8px 16px -4px #0000000a;
 
     /* Retint the imported design-system layer */
-    --bg: #faf8f0;
-    --bg-soft: #f4efe2;
-    --bg-card: #ffffff;
-    --gold: #7a6a32;
-    --gold-bright: #b9a06c;
-    --gold-dim: #9a8650;
-    --gold-dark: #5c4f26;
-    --text: #221d12;
-    --text-dim: #4a4232;
-    --text-muted: #6b6353;
-    --border: rgba(122, 106, 50, 0.3);
-    --border-dim: rgba(122, 106, 50, 0.12);
+    --bg: #fdfdfd;
+    --bg-soft: #f7f7f7;
+    --bg-card: #f7f7f7;
+    --gold: #5f4100;
+    --gold-bright: #4d3202;
+    --gold-dim: #503f22;
+    --gold-dark: #d5b676;
+    --text: #020305;
+    --text-dim: #06070a;
+    --text-muted: #2c2e31;
+    --border: #dedede;
+    --border-dim: #e6e6e6;
 }
 
 [data-theme="light"] .grain-overlay,
@@ -316,8 +316,12 @@ section {
     border-bottom: 1px solid var(--border-subtle);
 }
 
+[data-theme="light"] .btn--primary {
+    background: linear-gradient(135deg, var(--glow-cyan), var(--gold-bright));
+}
+
 [data-theme="light"] .nav.scrolled {
-    background: rgba(250, 248, 240, 0.95);
+    background: rgba(253, 253, 253, 0.95);
 }
 
 .nav__inner {
