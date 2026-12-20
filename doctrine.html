@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The Two Hands — Why public-funded sovereign cloud needs both Deng Xiaoping's strategy of patience and Elinor Ostrom's architecture of persistence. The Univrs.io doctrine.">
 
   <title>Doctrine — The Two Hands — Univrs.io</title>
+  <meta name="theme-color" content="#F8F7F2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/univrs-design-system.css">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/webp" href="assets/sunlion-medallion.webp">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <style>
     /* ===== Doctrine page styles ===== */
@@ -61,6 +62,7 @@
       color: var(--text-primary);
     }
 
+    .table-scroll { overflow-x: auto; }
     .doctrine-table {
       width: 100%;
       border-collapse: collapse;
@@ -120,7 +122,7 @@
   <nav class="nav">
     <div class="nav__inner">
       <a href="/" class="nav__logo">
-        <span class="nav__logo-icon"><img src="assets/sunlion-medallion.webp" alt="Univrs.io" style="width: 100%; height: 100%; object-fit: contain;"></span>
+        <span class="nav__logo-icon"><img src="assets/sunlion-navy.webp" alt="Univrs.io" style="width: 100%; height: 100%; object-fit: contain;"></span>
         Univrs
       </a>
 
@@ -142,8 +144,6 @@
           <li><a href="about.html" class="nav__link">About</a></li>
         </ul>
       </div>
-
-      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
     </div>
   </nav>
 
@@ -392,7 +392,7 @@
           Ostrom's principles translate directly into the design constraints of sovereign cloud:
         </p>
 
-        <table class="doctrine-table">
+        <div class="table-scroll"><table class="doctrine-table">
           <thead>
             <tr><th>Ostrom Principle</th><th>Infrastructure Implementation</th></tr>
           </thead>
@@ -406,7 +406,7 @@
             <tr><td>Right to organize</td><td>Constitutional protection from absorption; subsidiarity as default</td></tr>
             <tr><td>Nested enterprises</td><td>Federation of bioregional nodes, never centralized — the topology <em>is</em> the governance</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>
           These are not bullet points. They are the architecture itself. Infrastructure that violates them will fail in the same ways and for the same reasons that 90% of intentional communities have failed: not from technical inadequacy, but from institutional incoherence.
@@ -428,7 +428,7 @@
           Yet their answers to their respective questions converge with unsettling precision.
         </p>
 
-        <table class="doctrine-table">
+        <div class="table-scroll"><table class="doctrine-table">
           <thead>
             <tr><th></th><th>Deng on reform</th><th>Ostrom on persistence</th></tr>
           </thead>
@@ -440,7 +440,7 @@
             <tr><td><strong>Strategy</strong></td><td>Demonstrate before scaling</td><td>Survival depends on local fit</td></tr>
             <tr><td><strong>Posture</strong></td><td>Dual-track during transition</td><td>Coexistence with surrounding systems</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>
           Both arrive at federation. Both arrive at experimentation. Both arrive at demonstration. Both reject grand plans. Both insist on context.
@@ -662,7 +662,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <div class="footer__logo"><img src="assets/sunlion-medallion.webp" alt="Univrs.io" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 8px;">Univrs</div>
+          <div class="footer__logo"><img src="assets/sunlion-navy.webp" alt="Univrs.io" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 8px;">Univrs</div>
           <p class="footer__desc">Building regenerative digital infrastructure through mycelial economics. Systems of the people, by the people, for the people.</p>
         </div>
 

@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus Rebels | Univrs.io</title>
+  <meta name="theme-color" content="#F8F7F2">
     
     <!-- Open Graph / Social Media -->
     <meta property="og:title" content="An Open Letter to Tech Viaduct | Univrs.io">
     <meta property="og:description" content="Decentralized Infrastructure for Resilient Government Services. Of the People, By the People, FOR the People.">
-    <meta property="og:image" content="https://univrs.io/assets/og-nexus.png">
+    <meta property="og:image" content="https://univrs.io/assets/og.png">
     <meta property="og:url" content="https://univrs.io/nexus">
     <meta property="og:type" content="article">
     
@@ -16,23 +17,23 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="An Open Letter to Tech Viaduct">
     <meta name="twitter:description" content="Policy reform + decentralized infrastructure = services that survive elections.">
-    <meta name="twitter:image" content="https://univrs.io/assets/og-nexus.png">
+    <meta name="twitter:image" content="https://univrs.io/assets/og.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="../css/univrs-design-system.css">
 
     <style>
         :root {
-            --primary: #080808;
-            --secondary: #0f0f0c;
-            --accent: #7a6a32;
-            --highlight: #e8c25a;
-            --text: #f3ecd8;
-            --text-muted: #9a907a;
-            --success: #f4d77c;
-            --mycelium: #b9a06c;
+            --primary: #F8F7F2;
+            --secondary: #FBFAF6;
+            --accent: #7D6530;
+            --highlight: #7D6530;
+            --text: #0B1F44;
+            --text-muted: #6B7280;
+            --success: #1E6B47;
+            --mycelium: #7D6530;
         }
         
         * {
@@ -42,10 +43,10 @@
         }
         
         body {
-            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-family: Inter, system-ui, sans-serif;
             background: var(--primary);
             color: var(--text);
-            line-height: 1.8;
+            line-height: 1.65;
             min-height: 100vh;
         }
         
@@ -70,7 +71,7 @@
         nav a {
             color: var(--text);
             text-decoration: none;
-            font-family: 'Arial', sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             font-size: 0.9rem;
             letter-spacing: 0.05em;
         }
@@ -115,7 +116,7 @@
         
         .letter-meta {
             margin-top: 2rem;
-            font-family: 'Arial', sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             font-size: 0.9rem;
             color: var(--text-muted);
         }
@@ -136,7 +137,7 @@
         
         .letter-body p {
             margin-bottom: 1.5rem;
-            text-align: justify;
+            
         }
         
         .letter-body h2 {
@@ -181,7 +182,7 @@
         }
         
         .repo-card h3 {
-            font-family: 'Courier New', monospace;
+            font-family: ui-monospace, Menlo, Consolas, monospace;
             color: var(--success);
             margin-bottom: 0.5rem;
             font-size: 1.1rem;
@@ -257,7 +258,7 @@
             padding: 0.75rem 1.5rem;
             border-radius: 4px;
             text-decoration: none;
-            font-family: 'Arial', sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             font-size: 0.9rem;
             transition: transform 0.2s;
         }
@@ -299,14 +300,14 @@
             padding: 0.5rem 1rem;
             border-radius: 4px;
             text-decoration: none;
-            font-family: 'Arial', sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             font-size: 0.85rem;
             color: white;
         }
         
-        .social-share .twitter { background: #7a6a32; }
-        .social-share .linkedin { background: #7a6a32; }
-        .social-share .bluesky { background: #7a6a32; }
+        .social-share .twitter { background: #0B1F44; }
+        .social-share .linkedin { background: #0B1F44; }
+        .social-share .bluesky { background: #0B1F44; }
         
         /* Closing */
         .letter-closing {
@@ -336,7 +337,7 @@
             text-align: center;
             padding: 2rem;
             color: var(--text-muted);
-            font-family: 'Arial', sans-serif;
+            font-family: Inter, system-ui, sans-serif;
             font-size: 0.85rem;
             border-top: 1px solid var(--accent);
         }
@@ -378,6 +379,12 @@
                 align-items: center;
             }
         }
+    
+        html { background: #F8F7F2; }
+        a { color: #0B1F44; text-decoration-color: #C9B37E; text-underline-offset: 3px; }
+        h1, h2, h3, h4, .repo-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+        code { overflow-wrap: anywhere; }
+        @media (max-width: 600px) { nav ul { flex-wrap: wrap; gap: .5rem 1.25rem; } }
     </style>
 </head>
 <body>

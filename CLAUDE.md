@@ -22,13 +22,13 @@ No build step required - this is pure HTML/CSS/JS.
 **Structure:**
 - HTML pages at root level (index.html, vision.html, technology.html, evidence.html, roadmap.html, collaborate.html, resources.html)
 - `css/styles.css` - Single stylesheet with CSS custom properties for theming
-- `js/main.js` - Handles theme toggle, scroll reveal animations, mobile nav
+- `js/main.js` - Handles scroll reveal animations, mobile nav
 - `assets/` - Static assets (logo.png)
 
 **Design System:**
-- Theme: Organic bioluminescence (dark forest floor with mycelial glow)
-- Typography: Syne (display headings) + Crimson Pro (body text)
-- Dark/light mode via `data-theme` attribute on `<html>`
+- Palette: matches nexus.univrs.io (ivory `#F8F7F2` ground, navy `#0B1F44` ink, champagne `#C9B37E` accent, slate `#6B7280` secondary); no gold/black, no glows, no background canvas
+- Typography: Cormorant Garamond (headings) + Inter (everything else)
+- One theme (no dark/light switch); `node --test tests/palette.test.mjs` guards all of this
 - CSS custom properties defined in `:root` for colors, spacing, typography
 
 **Key CSS Patterns:**
