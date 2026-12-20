@@ -39,7 +39,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  .wrap{position:relative}
+  .wrap{position:relative;z-index:0}
 
   /* ── typography roles ── */
   .eyebrow{
@@ -64,6 +64,17 @@
     text-align:center;
     padding:7rem 1.5rem 4rem;
   }
+  /* faint threads behind the hero: three depths, each scrolling at its own speed */
+  header.hero{position:relative}
+  .threads{
+    position:absolute;inset:0 0 -22svh;z-index:-1;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);
+  }
+  .threads div{position:absolute;inset:-12%;will-change:transform}
+  .threads canvas{width:100%;height:100%;display:block;animation:sway 38s ease-in-out infinite alternate}
+  .threads div:nth-child(2) canvas{animation-duration:29s;animation-direction:alternate-reverse}
+  .threads div:nth-child(3) canvas{animation-duration:23s}
+  @keyframes sway{from{transform:translate(-.6%,-.4%) rotate(-.8deg)}to{transform:translate(.6%,.5%) rotate(.8deg)}}
   .hero-stage{
     transform-style:preserve-3d;
     will-change:transform;
@@ -253,6 +264,11 @@
 <div class="wrap">
 <!-- ════ HERO ════ -->
 <header class="hero">
+  <div class="threads" aria-hidden="true">
+    <div data-depth="0.5"><canvas></canvas></div>
+    <div data-depth="0.28"><canvas></canvas></div>
+    <div data-depth="0.08"><canvas></canvas></div>
+  </div>
   <div class="hero-stage" id="heroStage">
     <div class="medallion" aria-hidden="true">
       <img class="shamsa" src="/assets/sunlion-navy.webp"
@@ -406,6 +422,74 @@
 </div>
 
 <script>
+/* threads:start */
+(() => {
+  const layers = [...document.querySelectorAll('.threads div')];
+  const medallion = document.querySelector('.medallion');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // far to near: colour, opacity, line width, number of roots
+  const looks = [['#C9B37E', .34, .8, 15], ['#0B1F44', .11, .8, 12], ['#C9B37E', .6, 1.2, 8]];
+  let width = 0;
+
+  function draw(){
+    width = innerWidth;
+    const phone = width < 700, dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2);
+    const m = medallion.getBoundingClientRect();
+    layers.forEach((layer, i) => {
+      layer.style.transform = '';
+      const box = layer.getBoundingClientRect(), canvas = layer.firstElementChild, ctx = canvas.getContext('2d');
+      const [colour, alpha, line, roots] = looks[i];
+      canvas.width = box.width * dpr; canvas.height = box.height * dpr;
+      ctx.scale(dpr, dpr); ctx.strokeStyle = ctx.fillStyle = colour; ctx.lineCap = 'round';
+      const cx = m.left + m.width / 2 - box.left, cy = m.top + m.height / 2 - box.top;
+      const reach = Math.hypot(box.width, box.height) * .62;
+      let seed = 11 + i * 97;                       // same drawing on every visit
+      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+      // one thread wanders outward, thinning as it goes, and branches a few times
+      const grow = (x, y, angle, length, size, level) => {
+        const step = 14, bend = (rnd() - .5) * .05;
+        for (let d = 0; d < length; d += step) {
+          angle += bend + (rnd() - .5) * .26;
+          const nx = x + Math.cos(angle) * step, ny = y + Math.sin(angle) * step;
+          const fade = 1 - d / length * .75;
+          ctx.globalAlpha = alpha * fade; ctx.lineWidth = size * (.45 + .55 * fade);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+          x = nx; y = ny;
+          if (level < 3 && rnd() < (phone ? .05 : .065))
+            grow(x, y, angle + (rnd() < .5 ? -1 : 1) * (.35 + rnd() * .5), (length - d) * (.35 + rnd() * .35), size * .75, level + 1);
+        }
+        ctx.globalAlpha = alpha * .9;
+        ctx.beginPath(); ctx.arc(x, y, size * 1.5, 0, 7); ctx.fill();
+      };
+      const count = phone ? Math.ceil(roots * .7) : roots;
+      for (let k = 0; k < count; k++) {
+        const a = (k + rnd() * .8) / count * Math.PI * 2, from = m.width * .5;
+        grow(cx + Math.cos(a) * from, cy + Math.sin(a) * from, a, reach * (.55 + rnd() * .45), line, 0);
+      }
+    });
+  }
+
+  let queued = false;
+  function move(){
+    queued = false;
+    if (scrollY > innerHeight * 1.4) return;         // hero is off screen
+    for (const l of layers) l.style.transform = `translate3d(0,${scrollY * l.dataset.depth}px,0)`;
+  }
+  addEventListener('scroll', () => {
+    if (still.matches) return;
+    if (!queued) { queued = true; requestAnimationFrame(move); }
+  }, { passive: true });
+
+  // phones resize on every scroll as the address bar hides: redraw only when the width changes
+  let timer;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    clearTimeout(timer); timer = setTimeout(() => { draw(); if (!still.matches) move(); }, 200);
+  });
+  draw(); if (!still.matches) move();
+})();
+/* threads:end */
 (() => {
   /* ───────── scroll reveal ───────── */
   const io = new IntersectionObserver((ents)=>{
