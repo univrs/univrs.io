@@ -159,8 +159,8 @@ const StatusIcon = ({ status }: { status: 'complete' | 'active' | 'pending' | 's
   const colors = {
     complete: '#00ff88',
     stable: '#00ff88',
-    active: '#ffcc00',
-    pending: '#666666',
+    active: '#7D6530',
+    pending: '#6B7280',
   };
   
   return (
@@ -306,11 +306,11 @@ export const MilestoneTracker = () => {
 const styles: Record<string, React.CSSProperties> = {
   container: {
     position: 'relative',
-    background: 'linear-gradient(135deg, #0a0f0a 0%, #0f1a0f 50%, #0a0f0a 100%)',
+    background: 'linear-gradient(135deg, #F8F7F2 0%, #F8F7F2 50%, #F8F7F2 100%)',
     borderRadius: '16px',
     padding: '2rem',
     fontFamily: "'Inter', 'SF Pro', -apple-system, sans-serif",
-    color: '#e0e0e0',
+    color: '#0B1F44',
     overflow: 'hidden',
     border: '1px solid rgba(0, 255, 136, 0.2)',
   },
@@ -332,7 +332,7 @@ const styles: Record<string, React.CSSProperties> = {
   title: {
     fontSize: '1.5rem',
     fontWeight: 600,
-    color: '#ffffff',
+    color: '#0B1F44',
     margin: 0,
     display: 'flex',
     alignItems: 'center',
@@ -372,7 +372,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   statLabel: {
     fontSize: '0.75rem',
-    color: '#888',
+    color: '#6B7280',
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   },
@@ -389,7 +389,7 @@ const styles: Record<string, React.CSSProperties> = {
     background: 'transparent',
     border: '1px solid rgba(0, 255, 136, 0.3)',
     borderRadius: '20px',
-    color: '#888',
+    color: '#6B7280',
     cursor: 'pointer',
     fontSize: '0.875rem',
     transition: 'all 0.2s',
@@ -409,10 +409,10 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '1rem',
   },
   phaseItem: {
-    background: 'rgba(255, 255, 255, 0.03)',
+    background: 'rgba(251, 250, 246, 0.03)',
     borderRadius: '8px',
     padding: '1rem',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(201, 179, 126, 0.05)',
   },
   phaseHeader: {
     display: 'flex',
@@ -423,7 +423,7 @@ const styles: Record<string, React.CSSProperties> = {
   phaseName: {
     flex: 1,
     fontWeight: 500,
-    color: '#ffffff',
+    color: '#0B1F44',
   },
   phaseTests: {
     fontSize: '0.75rem',
@@ -434,7 +434,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   phaseDesc: {
     fontSize: '0.875rem',
-    color: '#888',
+    color: '#6B7280',
     margin: '0 0 0.75rem 0',
   },
   deliverables: {
@@ -444,10 +444,10 @@ const styles: Record<string, React.CSSProperties> = {
   },
   deliverable: {
     fontSize: '0.75rem',
-    background: 'rgba(255, 255, 255, 0.05)',
+    background: 'rgba(251, 250, 246, 0.05)',
     padding: '0.25rem 0.5rem',
     borderRadius: '4px',
-    color: '#aaa',
+    color: '#6B7280',
   },
   repoGrid: {
     display: 'grid',
@@ -458,18 +458,18 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex',
     alignItems: 'center',
     gap: '0.5rem',
-    background: 'rgba(255, 255, 255, 0.03)',
+    background: 'rgba(251, 250, 246, 0.03)',
     padding: '1rem',
     borderRadius: '8px',
     textDecoration: 'none',
     color: 'inherit',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(201, 179, 126, 0.05)',
     transition: 'all 0.2s',
   },
   repoName: {
     flex: 1,
     fontWeight: 500,
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "Inter, system-ui, sans-serif",
     fontSize: '0.875rem',
   },
   repoTests: {
@@ -482,10 +482,10 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '1rem',
   },
   enrCard: {
-    background: 'rgba(255, 255, 255, 0.03)',
+    background: 'rgba(251, 250, 246, 0.03)',
     padding: '1rem',
     borderRadius: '8px',
-    border: '1px solid rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(201, 179, 126, 0.05)',
   },
   enrHeader: {
     display: 'flex',
@@ -495,7 +495,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   enrName: {
     fontWeight: 600,
-    color: '#ffffff',
+    color: '#0B1F44',
   },
   enrFormula: {
     display: 'block',
@@ -505,14 +505,14 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '0.5rem',
     borderRadius: '4px',
     marginBottom: '0.5rem',
-    fontFamily: "'JetBrains Mono', monospace",
+    fontFamily: "Inter, system-ui, sans-serif",
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
   enrLines: {
     fontSize: '0.75rem',
-    color: '#666',
+    color: '#6B7280',
   },
   footer: {
     position: 'relative',
@@ -523,9 +523,9 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '0.5rem',
     marginTop: '1.5rem',
     paddingTop: '1rem',
-    borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+    borderTop: '1px solid rgba(201, 179, 126, 0.05)',
     fontSize: '0.75rem',
-    color: '#666',
+    color: '#6B7280',
   },
   footerEmoji: {
     fontSize: '1rem',

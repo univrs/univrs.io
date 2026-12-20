@@ -69,18 +69,15 @@ python -m http.server 8000
 **Design:**
 - Pure HTML/CSS/JS (no build step)
 - CSS custom properties for theming
-- Dark/light mode support
 - Responsive mobile-first design
 - Scroll-triggered animations
 
 **Typography:**
-- [Syne](https://fonts.google.com/specimen/Syne) (display)
-- [Crimson Pro](https://fonts.google.com/specimen/Crimson+Pro) (body)
+- [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) (headings)
+- [Inter](https://fonts.google.com/specimen/Inter) (body)
 
 **Aesthetic:**
-- Organic bioluminescence theme
-- Mycelial network canvas animation
-- Inspired by forest floor with glowing accents
+- Nexus palette (ivory, navy, champagne)
 
 ## Contributing
 
