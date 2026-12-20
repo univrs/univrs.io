@@ -12,22 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.querySelector('.nav__toggle');
   const navMenu = document.querySelector('.nav__menu');
   
-  // Scroll detection for nav background
-  let lastScroll = 0;
-  
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    // Add/remove scrolled class
-    if (currentScroll > 50) {
-      nav?.classList.add('scrolled');
-    } else {
-      nav?.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-  });
-  
   // Mobile nav toggle
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {

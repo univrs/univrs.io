@@ -5,27 +5,27 @@
    ============================================================ */
 
 :root {
-  --navy: #0B1F44;
-  --ivory: #F8F7F2;
-  --champagne: #C9B37E;
-  --champagne-ink: #7D6530; /* champagne dark enough to read as text */
-  --slate: #6B7280;
+  --navy: var(--nx-ink);
+  --ivory: var(--nx-ground);
+  --champagne: var(--nx-champagne);
+  --champagne-ink: var(--nx-accent); /* champagne dark enough to read as text */
+  --slate: var(--nx-slate);
 
-  --bg: #F8F7F2;
-  --bg-soft: #FBFAF6;
-  --bg-card: #FBFAF6;
+  --bg: var(--nx-ground);
+  --bg-soft: var(--nx-panel);
+  --bg-card: var(--nx-panel);
 
-  --gold: #7D6530;
-  --gold-bright: #0B1F44;
-  --gold-dim: #7D6530;
-  --gold-dark: #C9B37E;
+  --gold: var(--nx-accent);
+  --gold-bright: var(--nx-ink);
+  --gold-dim: var(--nx-accent);
+  --gold-dark: var(--nx-champagne);
 
-  --text: #0B1F44;
-  --text-dim: #0B1F44;
-  --text-muted: #6B7280;
+  --text: var(--nx-ink);
+  --text-dim: var(--nx-ink);
+  --text-muted: var(--nx-slate);
 
-  --border: #E6DFCB;
-  --border-dim: #E6DFCB;
+  --border: var(--nx-rule);
+  --border-dim: var(--nx-rule);
   --shadow: none;
 
   --serif: Inter, system-ui, sans-serif;
@@ -38,10 +38,10 @@ html { scroll-behavior: smooth; }
 
 /* Nexus palette base: same rules as nexus.univrs.io. Ivory ground, navy ink, champagne accent,
    slate for secondary text. Cormorant Garamond headings, Inter for everything else. One theme. */
-html { background: #F8F7F2; color-scheme: light; }
+html { background: var(--nx-ground); color-scheme: light; }
 body {
-  background: #F8F7F2;
-  color: #0B1F44;
+  background: var(--nx-ground);
+  color: var(--nx-ink);
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -54,7 +54,7 @@ h1, h2, h3, h4, h5, h6,
   text-transform: none;
   text-shadow: none;
 }
-:focus-visible { outline: 2px solid #0B1F44; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--nx-ink); outline-offset: 2px; }
 
 /* Cormorant defaults to old-style figures; stats and headings read better with lining ones. */
 h1, h2, h3, h4, .stat__value, .evidence-card__stat { font-variant-numeric: lining-nums; }

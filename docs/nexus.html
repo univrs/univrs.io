@@ -26,14 +26,14 @@
 
     <style>
         :root {
-            --primary: #F8F7F2;
-            --secondary: #FBFAF6;
-            --accent: #7D6530;
-            --highlight: #7D6530;
-            --text: #0B1F44;
-            --text-muted: #6B7280;
-            --success: #1E6B47;
-            --mycelium: #7D6530;
+            --primary: var(--nx-ground);
+            --secondary: var(--nx-panel);
+            --accent: var(--nx-accent);
+            --highlight: var(--nx-accent);
+            --text: var(--nx-ink);
+            --text-muted: var(--nx-slate);
+            --success: var(--nx-ok);
+            --mycelium: var(--nx-accent);
         }
         
         * {
@@ -269,12 +269,12 @@
         
         .cta-primary {
             background: var(--highlight);
-            color: white;
+            color: var(--nx-ground);
         }
         
         .cta-secondary {
             background: var(--mycelium);
-            color: white;
+            color: var(--nx-ground);
         }
         
         .cta-outline {
@@ -302,12 +302,12 @@
             text-decoration: none;
             font-family: Inter, system-ui, sans-serif;
             font-size: 0.85rem;
-            color: white;
+            color: var(--nx-ground);
         }
         
-        .social-share .twitter { background: #0B1F44; }
-        .social-share .linkedin { background: #0B1F44; }
-        .social-share .bluesky { background: #0B1F44; }
+        .social-share .twitter { background: var(--nx-ink); }
+        .social-share .linkedin { background: var(--nx-ink); }
+        .social-share .bluesky { background: var(--nx-ink); }
         
         /* Closing */
         .letter-closing {
@@ -380,12 +380,14 @@
             }
         }
     
-        html { background: #F8F7F2; }
-        a { color: #0B1F44; text-decoration-color: #C9B37E; text-underline-offset: 3px; }
+        html { background: var(--nx-ground); }
+        a { color: var(--nx-ink); text-decoration-color: var(--nx-champagne); text-underline-offset: 3px; }
         h1, h2, h3, h4, .repo-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
         code { overflow-wrap: anywhere; }
         @media (max-width: 600px) { nav ul { flex-wrap: wrap; gap: .5rem 1.25rem; } }
     </style>
+  <link rel="stylesheet" href="/css/nexus-theme.css">
+  <script src="/js/nexus-theme.js" data-auto></script>
 </head>
 <body>
     <nav>
