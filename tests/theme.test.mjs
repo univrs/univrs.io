@@ -67,7 +67,8 @@ test('headers are opaque and reveals never hide text', () => {
     const s = read(f);
     assert.doesNotMatch(s, /\.(?:nav|top|header)[\w.-]*\s*\{[^}]*backdrop-filter/, f);
     assert.doesNotMatch(s, /(?:\.reveal|\.movement|\.stagger-children > \*|\.animate-fade-up)\s*\{[^}]*opacity:\s*0\s*[;}]/, f);
-    assert.doesNotMatch(s, /@keyframes (?:fade-?up|fadeInUp)\s*\{\s*(?:from|0%)\s*\{[^}]*opacity:\s*0\s*[;}]/i, f);
-    assert.doesNotMatch(s, /(?:initial=\{\{|hidden: \{)[^}]*opacity: 0\b[^}]*\b(?:x|y|scale):/, f);
+    assert.doesNotMatch(s, /@keyframes (?:fade-?up|fadeInUp|scaleIn|slideIn\w+)\s*\{\s*(?:from|0%)\s*\{[^}]*opacity:\s*0\s*[;}]/i, f);
+    assert.doesNotMatch(s, /initial=\{\{(?![^}]*pathLength)[^}]*opacity: 0\b[^}]*\}\}(?![\s\S]{0,160}exit=)/, f); // popups (with exit=) may fade
+    assert.doesNotMatch(s, /hidden: \{[^}]*opacity: 0\b/, f);
   }
 });

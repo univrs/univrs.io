@@ -11,17 +11,21 @@
   function stored() {
     try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; }
   }
+  function tint() { // browser chrome colour
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#0B1F44' : '#F8F7F2');
+  }
   function set(theme) {
     if (root.getAttribute('data-theme') === theme) return;
     root.setAttribute('data-theme', theme);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1F44' : '#F8F7F2');
+    tint();
     document.dispatchEvent(new CustomEvent('nx-theme', { detail: theme }));
   }
   function apply() { set(stored() || (system.matches ? 'dark' : 'light')); }
   apply();
   system.addEventListener('change', apply);
   window.addEventListener('storage', apply);
+  document.addEventListener('DOMContentLoaded', tint); // the meta tag can come after this script
 
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('[data-theme-toggle]')) return;

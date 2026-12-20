@@ -244,6 +244,11 @@ section {
     list-style: none;
 }
 
+/* Tighten the links on small laptops so the theme toggle fits beside them. */
+@media (min-width: 901px) {
+    .nav__links { gap: clamp(0.6rem, calc(11.25vw - 92px), var(--space-lg)); }
+}
+
 .nav__link {
     font-family: var(--font-label);
     font-size: var(--text-sm);
